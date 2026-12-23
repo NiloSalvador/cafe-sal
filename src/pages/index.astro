@@ -1,0 +1,44 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import Pagina from '../layouts/Pagina.astro';
+import Logo from '../components/Logo.astro';
+import Producto from '../components/Producto.astro';
+import BotonWhatsapp from '../components/BotonWhatsapp.astro';
+import foto from '../assets/cafe.jpg';
+
+// Los datos salen de src/data: cafe.yaml y carta.yaml
+const { data: cafe } = await getEntry('cafe', 'cafe');
+const carta = await getCollection('carta');
+---
+
+<Pagina titulo={`${cafe.nombre} | ${cafe.lema}`} descripcion={`La carta y los precios de ${cafe.nombre}, en ${cafe.lugar}. Pide por WhatsApp.`}>
+	<header class="bg-noche text-white">
+		<div class="mx-auto grid max-w-5xl items-center gap-8 px-6 py-12 md:grid-cols-[3fr_2fr] md:py-16">
+			<div>
+				<Logo />
+				<h1 class="mt-4 text-5xl leading-none font-extrabold tracking-tight sm:text-7xl">{cafe.nombre}</h1>
+				<p class="mt-5 text-2xl text-white/80">{cafe.lema}</p>
+			</div>
+			<Image src={foto} alt="Taza de café pasado sobre una mesa de madera" width={720} class="aspect-4/3 w-full rounded-2xl object-cover md:aspect-square" loading="eager" />
+		</div>
+	</header>
+
+	<main class="mx-auto max-w-3xl px-6 py-14">
+		<h2 class="text-4xl font-extrabold tracking-tight text-cafe">Nuestra carta</h2>
+		<ul class="mt-4 divide-y divide-cafe/15">
+			{carta.map((producto) => <Producto {...producto.data} />)}
+		</ul>
+		<div class="mt-10">
+			<BotonWhatsapp numero={cafe.whatsapp} />
+		</div>
+	</main>
+
+	<footer class="bg-cafe text-white">
+		<div class="mx-auto max-w-3xl space-y-1 px-6 py-8 text-lg">
+			<p class="font-bold">{cafe.lugar}</p>
+			<p>{cafe.horario}</p>
+			<p class="pt-3 text-white/80">Página hecha por {cafe.hecho_por}</p>
+		</div>
+	</footer>
+</Pagina>

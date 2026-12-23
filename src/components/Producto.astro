@@ -1,0 +1,13 @@
+---
+// Una línea de la carta. Se repite una vez por cada producto de src/data/carta.yaml.
+const { nombre, detalle, precio } = Astro.props;
+---
+
+<li class="py-5">
+	<div class="flex items-baseline gap-3 text-2xl font-bold text-noche">
+		<h3>{nombre}</h3>
+		<span class="flex-1 border-b-2 border-dotted border-cafe/40" aria-hidden="true"></span>
+		<p class="text-cereza tabular-nums">S/ {precio.toFixed(2)}</p>
+	</div>
+	<p class="mt-1 text-lg text-cafe">{detalle}</p>
+</li>

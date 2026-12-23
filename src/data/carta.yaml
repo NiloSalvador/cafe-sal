@@ -1,0 +1,18 @@
+# LA CARTA DEL CAFÉ
+# Para cambiar un precio, cambia solo el número que está después de "precio:".
+# Usa punto para los céntimos (5.50). No escribas S/, la página lo pone sola.
+
+- nombre: Café pasado
+  detalle: Del Alto Mayo, pasado al momento
+  precio: 5.00
+
+- nombre: Capuchino
+  detalle: Con leche espumada y cacao
+  precio: 8.00
+
+- nombre: Humita
+  detalle: De choclo tierno, dulce o salada
+  precio: 4.00
+
+# Para agregar un producto, copia sus tres líneas, pégalas debajo del último y cámbialas.
+# Respeta los espacios del inicio: el guion va pegado al borde y lo demás, dos espacios adentro.

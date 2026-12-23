@@ -1,0 +1,24 @@
+---
+// El molde de la página: el título que ve Google, los estilos y la letra.
+import '@fontsource-variable/bricolage-grotesque';
+import '../styles/global.css';
+
+const { titulo, descripcion } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{titulo}</title>
+		<meta name="description" content={descripcion} />
+		<link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+		<meta property="og:title" content={titulo} />
+		<meta property="og:description" content={descripcion} />
+	</head>
+	<body class="bg-white text-noche antialiased">
+		<slot />
+	</body>
+</html>

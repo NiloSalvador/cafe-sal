@@ -1,0 +1,40 @@
+# Publica la página en GitHub Pages cada vez que se guarda un cambio en la rama main.
+# Sigue la guía oficial de Astro para GitHub Pages: docs.astro.build/es/guides/deploy/github
+name: Publicar la página
+
+on:
+  push:
+    branches: [main]
+  # Revisa las propuestas de cambio sin publicarlas.
+  pull_request:
+  # Permite publicar a mano desde la pestaña Actions.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pagina-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  armar:
+    # Al crear tu copia todavía no has activado GitHub Pages, por eso esa primera vez se salta.
+    if: ${{ !github.event.created }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: withastro/action@v6
+
+  publicar:
+    needs: armar
+    if: ${{ github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacion.outputs.page_url }}
+    steps:
+      - id: publicacion
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,12 @@
+---
+// El mismo enlace de la sesión 4, armado con el número de src/data/cafe.yaml.
+const { numero } = Astro.props;
+const mensaje = encodeURIComponent('Hola, quiero pedir');
+---
+
+<a
+	href={`https://wa.me/${numero}?text=${mensaje}`}
+	class="inline-block rounded-full bg-hoja px-8 py-4 text-xl font-bold text-white transition hover:scale-105 hover:bg-noche motion-reduce:transition-none"
+>
+	Pide por WhatsApp
+</a>

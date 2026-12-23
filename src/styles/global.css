@@ -1,0 +1,30 @@
+@import 'tailwindcss';
+
+/* LA MARCA DEL CAFÉ
+   Cambia un color aquí y cambia en toda la página.
+   El color "cafe" se usa con las clases bg-cafe, text-cafe y border-cafe. */
+@theme {
+	--color-cafe: #6f4e37;
+	--color-noche: #24150d;
+	--color-cereza: #a8201a;
+	--color-hoja: #17603f;
+
+	--font-sans: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+
+	/* La animación del vapor. Es el @keyframes de la sesión 2, con nombre de clase: animate-vapor */
+	--animate-vapor: vapor 2.8s ease-in-out infinite;
+
+	@keyframes vapor {
+		0% {
+			opacity: 0;
+			transform: translateY(6px);
+		}
+		45% {
+			opacity: 1;
+		}
+		100% {
+			opacity: 0;
+			transform: translateY(-8px);
+		}
+	}
+}

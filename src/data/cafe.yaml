@@ -1,0 +1,11 @@
+# LOS DATOS DEL CAFÉ
+
+cafe:
+  nombre: Café Alto Mayo
+  lema: Café de Rioja, recién pasado
+  lugar: Rioja, San Martín
+  horario: Lunes a sábado, de 7:00 a. m. a 8:00 p. m.
+  # El número lleva 51 delante, sin espacios. En clase deja las X: la página la ve cualquiera.
+  whatsapp: 51XXXXXXXXX
+  # Escribe aquí tu nombre y apellido. Sale al final de la página.
+  hecho_por: Tu nombre y apellido

@@ -1,0 +1,10 @@
+# Una vez al mes, GitHub revisa si hay versiones nuevas de Astro y Tailwind y te propone el cambio.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      paquetes:
+        patterns: ['*']
