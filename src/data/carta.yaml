@@ -14,5 +14,10 @@
   detalle: De choclo tierno, dulce o salada
   precio: 4.00
 
+- nombre: Juane
+  detalle: De gallina, en hoja de bijao
+  precio: 12.00
+
+
 # Para agregar un producto, copia sus tres líneas, pégalas debajo del último y cámbialas.
 # Respeta los espacios del inicio: el guion va pegado al borde y lo demás, dos espacios adentro.
